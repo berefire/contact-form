@@ -10,7 +10,12 @@ export function handleSubmit(event, formFields, toastController) {
     const result = field.validator(field.getValue());
 
     if (!result.isValid) {
-      showError(field.element, field.errorElement, result.errorMessage, field.ariaTargets);
+      showError(
+        field.element,
+        field.errorElement,
+        result.errorMessage,
+        field.ariaTargets,
+      );
     } else {
       clearError(field.element, field.errorElement, field.ariaTargets);
     }
@@ -18,7 +23,9 @@ export function handleSubmit(event, formFields, toastController) {
     return result;
   });
 
-  const firstInvalidIndex = validationResults.findIndex((result) => !result.isValid);
+  const firstInvalidIndex = validationResults.findIndex(
+    (result) => !result.isValid,
+  );
 
   if (firstInvalidIndex !== -1) {
     const field = formFields[firstInvalidIndex];
@@ -27,12 +34,6 @@ export function handleSubmit(event, formFields, toastController) {
   }
 
   toastController.showToast({ ...messagesToast, returnFocus: event.submitter });
-
-
-  const hasErrors = validationResults.some((result) => !result.isValid);
-
-  if (hasErrors) return;
-  toastController.showToast(messagesToast);
 }
 
 export function handleCloseToast(event, toastController) {
