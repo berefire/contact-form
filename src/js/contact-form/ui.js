@@ -1,6 +1,5 @@
 import {
   TOAST_DURATION,
-  TOAST_TRANSITION,
 } from "./constants.js";
 
 export function showError(inputElement, messageElement, errorMessage) {
@@ -35,7 +34,6 @@ export function createToastController({
   }
 
   let autoHideId = null;
-  let hideTransitionId = null;
   let returnFocusTo = null;
 
   const titleElement = toastElement.querySelector(".title-message");
@@ -43,7 +41,6 @@ export function createToastController({
 
   function showToast({title, description, returnFocus}) {
     clearTimeout(autoHideId);
-    clearTimeout(hideTransitionId);
 
     returnFocusTo = returnFocus ?? document.activeElement;
 
@@ -56,12 +53,8 @@ export function createToastController({
       announcerElement.textContent = `${title} ${description}`;
     });
 
-    toastElement.classList.remove("is-hidden");
-
-    requestAnimationFrame(() => {
-      toastElement.classList.add("is-visible");
-      closeButton?.focus();
-    });
+    toastElement.classList.add("is-visible");
+    closeButton.focus();
 
     autoHideId = setTimeout(() => {
       hideToast();
@@ -85,9 +78,6 @@ export function createToastController({
     restoreFocus();
 
     toastElement.classList.remove("is-visible");
-    hideTransitionId = setTimeout(() => {
-      toastElement.classList.add("is-hidden");
-    }, TOAST_TRANSITION);
   }
 
   return {
