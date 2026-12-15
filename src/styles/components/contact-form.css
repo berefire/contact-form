@@ -2,7 +2,8 @@
     .contact-form {
         position: relative;
         z-index: 0;
-        max-inline-size: min(100%, var(--sizing-contact-form));
+        inline-size: 100%;
+        max-inline-size: var(--max-inline-size-contact-form);
         margin-block: var(--margin-block-contact-form);
         background-color: var(--bg-contact-form);
         border-radius: var(--spacing-200);
