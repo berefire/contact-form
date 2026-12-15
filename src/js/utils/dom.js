@@ -1,88 +1,86 @@
-import { requiredElements} from "../contact-form/constants.js"
+import { requiredElements } from "../contact-form/constants.js";
 
 const selectors = {
-    contactForm: ".contact-form",
-    firstNameInput: "#first-name",
-    firstNameError: "#desc_name",
-    lastNameInput: "#last-name",
-    lastNameError: "#desc_last-name",
-    emailInput: "#email",
-    emailError: "#error_email",
-    queryTypeFieldset: ".radio-selection",
-    queryTypeError: "#desc_query-type",
-    messageInput: "#message",
-    messageError: "#desc_message",
-    consentCheckbox: "#consent",
-    consentError: "#desc_consent",
-    messageToast: ".message-section",
-    titleToast: "#message-sent-title",
-    descriptionToast: ".text-message",
-    announcerElement: "#sr-announcer",
-    closeToastButton: ".toast-close-btn"
+  contactForm: ".contact-form",
+  firstNameInput: "#first-name",
+  firstNameError: "#desc_name",
+  lastNameInput: "#last-name",
+  lastNameError: "#desc_last-name",
+  emailInput: "#email",
+  emailError: "#error_email",
+  queryTypeFieldset: ".radio-selection",
+  queryTypeError: "#desc_query-type",
+  messageInput: "#message",
+  messageError: "#desc_message",
+  consentCheckbox: "#consent",
+  consentError: "#desc_consent",
+  messageToast: ".message-section",
+  titleToast: "#message-sent-title",
+  descriptionToast: ".text-message",
+  announcerElement: "#sr-announcer",
+  closeToastButton: ".toast-close-btn",
 };
 
 function assertElement(element) {
-   if (element instanceof Element) {
+  if (element instanceof Element) {
     return true;
   }
 
-  if (
-    element instanceof NodeList ||
-    element instanceof HTMLCollection
-  ) {
+  if (element instanceof NodeList || element instanceof HTMLCollection) {
     return element.length > 0;
   }
 
   return false;
 }
 
-
 export function addSafeListener(element, event, handler, context = "unknown") {
-    if (!assertElement(element)) {
-        return;
-    }
+  if (!assertElement(element)) {
+    console.warn(
+      `[addSafeListener] Could not attach "${event}" listener for ${context}: element not found.`,
+    );
+    return;
+  }
 
-    const isCollection = element instanceof NodeList || element instanceof HTMLCollection;
+  const isCollection =
+    element instanceof NodeList || element instanceof HTMLCollection;
 
-    if (isCollection) {
-        [...element].forEach(item => item.addEventListener(event, handler));
-        return;
-    }
+  if (isCollection) {
+    [...element].forEach((item) => item.addEventListener(event, handler));
+    return;
+  }
 
-    element.addEventListener(event, handler);
+  element.addEventListener(event, handler);
 }
 
 export function initDOMElements() {
-    const DOM = {
-        contactForm: document.querySelector(selectors.contactForm),
-        firstNameInput: document.querySelector(selectors.firstNameInput),
-        firstNameError: document.querySelector(selectors.firstNameError),
-        lastNameInput: document.querySelector(selectors.lastNameInput),
-        lastNameError: document.querySelector(selectors.lastNameError),
-        emailInput: document.querySelector(selectors.emailInput),
-        emailError: document.querySelector(selectors.emailError),
-        queryTypeFieldset: document.querySelector(selectors.queryTypeFieldset),
-        queryTypeError: document.querySelector(selectors.queryTypeError),
-        messageInput: document.querySelector(selectors.messageInput),
-        messageError: document.querySelector(selectors.messageError),
-        consentCheckbox: document.querySelector(selectors.consentCheckbox),
-        consentError: document.querySelector(selectors.consentError),
-        messageToast: document.querySelector(selectors.messageToast),
-        titleToast: document.querySelector(selectors.titleToast),
-        descriptionToast: document.querySelector(selectors.descriptionToast),
-        announcerElement: document.querySelector(selectors.announcerElement),
-        closeToastButton: document.querySelector(selectors.closeToastButton)
-    };
+  const DOM = {
+    contactForm: document.querySelector(selectors.contactForm),
+    firstNameInput: document.querySelector(selectors.firstNameInput),
+    firstNameError: document.querySelector(selectors.firstNameError),
+    lastNameInput: document.querySelector(selectors.lastNameInput),
+    lastNameError: document.querySelector(selectors.lastNameError),
+    emailInput: document.querySelector(selectors.emailInput),
+    emailError: document.querySelector(selectors.emailError),
+    queryTypeFieldset: document.querySelector(selectors.queryTypeFieldset),
+    queryTypeError: document.querySelector(selectors.queryTypeError),
+    messageInput: document.querySelector(selectors.messageInput),
+    messageError: document.querySelector(selectors.messageError),
+    consentCheckbox: document.querySelector(selectors.consentCheckbox),
+    consentError: document.querySelector(selectors.consentError),
+    messageToast: document.querySelector(selectors.messageToast),
+    titleToast: document.querySelector(selectors.titleToast),
+    descriptionToast: document.querySelector(selectors.descriptionToast),
+    announcerElement: document.querySelector(selectors.announcerElement),
+    closeToastButton: document.querySelector(selectors.closeToastButton),
+  };
 
-    Object.entries(DOM).forEach(([key, element]) => {
-        
-        const isRequired = requiredElements.includes(key);
+  Object.entries(DOM).forEach(([key, element]) => {
+    const isRequired = requiredElements.includes(key);
 
-        if( isRequired && !assertElement(element)) {
-            throw new Error(`[DOM] Missing required element: ${key}`);
-        }
+    if (isRequired && !assertElement(element)) {
+      throw new Error(`[DOM] Missing required element: ${key}`);
+    }
+  });
 
-    });
-
-    return Object.freeze(DOM);
+  return Object.freeze(DOM);
 }
