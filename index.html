@@ -24,8 +24,8 @@
   <title> Berefire | Frontend Mentor Accessible Contact Form Solution </title>
 
 
-  <script type="module" crossorigin src="/contact-form/assets/index-DWuWEiVZ.js"></script>
-  <link rel="stylesheet" crossorigin href="/contact-form/assets/index-NQ9TWCJ7.css">
+  <script type="module" crossorigin src="/contact-form/assets/index-BIounW31.js"></script>
+  <link rel="stylesheet" crossorigin href="/contact-form/assets/index-CYqjaSBW.css">
 </head>
 
 <body>
@@ -65,13 +65,14 @@
             <span id="error_email" class="error-message" role="alert" hidden></span>
           </div>
 
-          <div class="cluster--xs">
+          <div class="cluster--xs query-type">
             <fieldset class="radio-selection">
               <legend class="title-input">Query Type <span class="required" aria-hidden="true">*</span></legend>
 
               <label for="general-enquiry" class="radio-text"><span class="radio-option--visual"><input type="radio"
                     id="general-enquiry" name="query-type" value="general-enquiry" class="radio-icon"
                     aria-describedby="desc_query-type" required>General Enquiry</span></label>
+
               <label for="support-request" class="radio-text"><span class="radio-option--visual"><input type="radio"
                     id="support-request" name="query-type" value="support-request" class="radio-icon"
                     aria-describedby="desc_query-type">Support Request</span></label>
@@ -106,15 +107,15 @@
     </form>
 
 
-    <section class="message-section cluster--xs box--md is-hidden" role="status" aria-live="polite" aria-labelledby="message-sent-title">
+    <section class="message-section cluster--xs box--md is-hidden" aria-labelledby="message-sent-title">
       <div class="cluster">
         <span class="icon-circle" aria-hidden="true"></span>
         <h2 id="message-sent-title" class="title-message"></h2>
       </div>
       <p class="text-message"></p>
       <button type="button" class="toast-close-btn">
-  Dismiss notification
-</button>
+        Dismiss notification
+      </button>
     </section>
   </main>
 
