@@ -34,13 +34,18 @@ export function createToastController({
     throw new Error("[Toast] Missing required elements.");
   }
 
-  let timeoutId = null;
+  let autoHideId = null;
+  let hideTransitionId = null;
+  let returnFocusTo = null;
 
   const titleElement = toastElement.querySelector(".title-message");
   const descriptionElement = toastElement.querySelector(".text-message");
 
-  function showToast({title, description}) {
-    clearTimeout(timeoutId);
+  function showToast({title, description, returnFocus}) {
+    clearTimeout(autoHideId);
+    clearTimeout(hideTransitionId);
+
+    returnFocusTo = returnFocus ?? document.activeElement;
 
     titleElement.textContent = title;
     descriptionElement.textContent = description;
@@ -58,14 +63,29 @@ export function createToastController({
       closeButton?.focus();
     });
 
-    timeoutId = setTimeout(() => {
+    autoHideId = setTimeout(() => {
       hideToast();
     }, TOAST_DURATION);
   }
 
+  function restoreFocus() {
+    if(!toastElement.contains(document.activeElement)) return; 
+
+    const canFocus = returnFocusTo && returnFocusTo.isConnected && !returnFocusTo.disabled;
+
+    if (canFocus) {
+      returnFocusTo.focus();
+    } else {
+      closeButton.blur();
+    }
+  }
+
   function hideToast() {
+    clearTimeout(autoHideId);
+    restoreFocus();
+
     toastElement.classList.remove("is-visible");
-    setTimeout(() => {
+    hideTransitionId = setTimeout(() => {
       toastElement.classList.add("is-hidden");
     }, TOAST_TRANSITION);
   }
