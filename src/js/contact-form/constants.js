@@ -1,5 +1,4 @@
 export const TOAST_DURATION = 8000;
-export const TOAST_TRANSITION = 400;
 export const requiredElements = [
         "contactForm",
         "firstNameInput",

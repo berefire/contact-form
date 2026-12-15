@@ -1,59 +1,65 @@
 @layer components {
-    .radio-icon {
-        border: 0.0625em solid var(--bg-border-radio);
-        inline-size: var(--sizing-radio);
-        block-size: var(--sizing-radio);
-        border-radius: 50%;
-        display: grid;
-        place-content: center;
+  .radio-icon {
+    border: 0.0625em solid var(--bg-border-radio);
+    inline-size: var(--sizing-radio);
+    block-size: var(--sizing-radio);
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
 
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: contain;
-    }
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
 
-    .radio-option--visual {
-        inline-size: 100%;
-        display: inline-flex;
-        flex-direction: row;
-        align-items: center;
-        gap: var(--gap-radio-option);
-        cursor: pointer;
-        
-        
-        border: 0.0625em solid var(--bg-border-radio);
-        border-radius: var(--spacing-100);
-        padding-inline: var(--padding-inline-radio-option);
-        padding-block: var(--padding-block-radio-option);
-        
-    }
+  .radio-option--visual {
+    inline-size: 100%;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--gap-radio-option);
+    cursor: pointer;
 
+    border: 0.0625em solid var(--bg-border-radio);
+    border-radius: var(--spacing-100);
+    padding-inline: var(--padding-inline-radio-option);
+    padding-block: var(--padding-block-radio-option);
+  }
+
+  .radio-selection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-radio-selection);
+  }
+
+  .radio-text {
+    flex: 1;
+    font-size: var(--fs-radio-option);
+    color: var(--fc-radio-option);
+    line-height: var(--lh-radio-option);
+    font-weight: var(--fw-regular);
+  }
+
+  .radio-selection .title-input {
+    padding-block-end: var(--gap-radio-selection);
+  }
+
+  @media (min-width: 48em) {
     .radio-selection {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-radio-selection);
+      flex-direction: row;
+      flex-wrap: wrap;
     }
+  }
 
-    .radio-text {
-        flex: 1;
-        font-size: var(--fs-radio-option);
-        color: var(--fc-radio-option);
-        line-height: var(--lh-radio-option);
-        font-weight: var(--fw-regular);
-    }
+  .radio-selection + .error-message {
+    margin-block-start: calc(var(--spacing-100) - var(--gap-cluster-xs));
+  }
 
+  .query-type {
+    gap: var(--spacing-100); /* 8px */
+  }
 
-
-    .radio-selection .title-input {
-        padding-block-end: var(--gap-radio-selection);
-    }
-
-    @media(min-width: 48em){
-        .radio-selection {
-            flex-direction: row;
-        }
-    }
-
-    
-
+  .radio-selection .error-message {
+    flex-basis: 100%;
+  }
 }
