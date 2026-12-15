@@ -1,6 +1,6 @@
 @layer states {
   .input-field:hover {
-    border: 0.125em solid var(--bg-border-input-hover);
+    border-color: var(--bg-border-input-hover);
   }
 
   .input-field:-webkit-autofill,
