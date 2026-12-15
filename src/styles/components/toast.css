@@ -38,8 +38,8 @@
     }
 
     .text-message {
-        font-size: var(--fs-text-message-sent);
-        line-height: var(--lh-text-message-sent);
+        font-size: var(--fs-body-message-sent);
+        line-height: var(--lh-body-message-sent);
         font-weight: var(--fw-regular);
         color: var(--fc-text-message-sent);
     }
