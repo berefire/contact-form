@@ -60,5 +60,9 @@
         .message-section {
             transition: none;
         }
+
+        .message-section.is-visible {
+            transition: none;
+        }
     }
 }
